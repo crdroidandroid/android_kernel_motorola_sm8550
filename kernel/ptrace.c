@@ -614,6 +614,7 @@ static int ptrace_detach(struct task_struct *child, unsigned int data)
 	 * the comment in ptrace_resume().
 	 */
 	child->exit_code = data;
+	child->ptrace_message = 0;
 	__ptrace_detach(current, child);
 	write_unlock_irq(&tasklist_lock);
 
